@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173a30">
+  <title>Ledger — 2027 Financial Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M9 28V19M17 28V13M25 28V8M33 28V17" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <div><strong>Ledger</strong><span>Personal finance</span></div>
+      </div>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span data-icon="grid"></span>Overview</button>
+        <button class="nav-item" data-view="forecast"><span data-icon="chart"></span>2027 forecast</button>
+        <button class="nav-item" data-view="calendar"><span data-icon="calendar"></span>Payment calendar</button>
+        <button class="nav-item" data-view="assets"><span data-icon="wallet"></span>Assets & savings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-card">
+          <div class="side-card-icon" data-icon="spark"></div>
+          <strong>Planning year 2027</strong>
+          <p>January to December</p>
+          <div class="side-progress"><i></i></div>
+        </div>
+        <div class="workspace"><span class="avatar">P</span><div><strong>Personal workspace</strong><small>Edits saved locally</small></div></div>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span data-icon="chevron"></span><strong id="crumb">Overview</strong></div>
+        <div class="top-actions"><span class="local-badge"><i></i> Local edits</span><button class="button secondary" id="edit-plan"><span data-icon="sliders"></span>Edit assumptions</button></div>
+      </header>
+      <div class="content">
+        <section class="view" id="overview">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> FINANCIAL DASHBOARD</div><h1>2027 financial outlook</h1><p>Your income, commitments and savings plan in one place.</p></div></div>
+          <div class="hero">
+            <div class="hero-pattern" aria-hidden="true"></div>
+            <div class="hero-copy"><div class="hero-label"><span data-icon="spark"></span> PROJECTED AVAILABLE CASH</div><div class="hero-number" id="annual-available"></div><p>After planned payments and RD contributions, before living costs.</p></div>
+            <div class="hero-chart"><div class="hero-bars" id="hero-bars"></div><div class="hero-chart-label"><span>JAN</span><span>DEC</span></div></div>
+          </div>
+          <div class="metrics" id="metrics"></div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel">
+              <div class="panel-heading"><div><div class="overline">CASH FLOW</div><h2>Monthly forecast</h2></div><button class="icon-button" data-goto="forecast" title="View forecast table" aria-label="View forecast table"><span data-icon="arrow"></span></button></div>
+              <div class="chart-legend" id="legend"></div>
+              <div id="forecast-chart" class="forecast-chart" aria-label="Monthly cash flow chart"></div>
+              <p class="panel-note"><span data-icon="info"></span> Select a month to explore its payments.</p>
+            </article>
+            <article class="panel breakdown-panel">
+              <div class="panel-heading"><div><div class="overline">MONTH DETAIL</div><h2>Cash breakdown</h2></div></div>
+              <label class="month-select-label" for="detail-month">Forecast month</label><select id="detail-month" class="month-select"></select>
+              <div id="breakdown"></div>
+            </article>
+          </div>
+          <div class="lower-grid">
+            <article class="panel"><div class="panel-heading"><div><div class="overline">UPCOMING</div><h2 id="upcoming-title">January payments</h2></div><button class="text-button" data-goto="calendar">Calendar <span data-icon="arrow"></span></button></div><div id="upcoming"></div></article>
+            <article class="panel insight-panel"><div class="overline">PLAN NOTES</div><h2>What changes in 2027</h2><div id="insights"></div></article>
+          </div>
+        </section>
+        <section class="view" id="forecast" hidden>
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> YEARLY PLAN</div><h1>2027 forecast</h1><p>Month-by-month projections in Indian rupees.</p></div><button id="export" class="button secondary"><span data-icon="download"></span>Export CSV</button></div>
+          <div class="metrics" id="forecast-metrics"></div>
+          <article class="panel table-panel"><div class="panel-heading"><div><div class="overline">12 MONTHS</div><h2>Forecast ledger</h2></div></div><div class="table-wrap"><table><thead><tr><th>Month</th><th>Income</th><th>Loan EMIs</th><th>Insurance</th><th>RD</th><th>Maintenance</th><th>Available</th></tr></thead><tbody id="forecast-rows"></tbody><tfoot id="forecast-total"></tfoot></table></div><p class="panel-note"><span data-icon="info"></span> Available cash excludes living expenses and other unrecorded spending.</p></article>
+        </section>
+        <section class="view" id="calendar" hidden>
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PAYMENT SCHEDULE</div><h1>Payment calendar</h1><p>Track the dates and amounts of your planned payments.</p></div></div>
+          <article class="panel"><div class="panel-heading"><div><div class="overline">SCHEDULE</div><h2>Monthly payments</h2></div><select id="calendar-month" class="month-select" aria-label="Calendar month"></select></div><div id="calendar-total" class="calendar-total"></div><div id="calendar-list"></div></article>
+        </section>
+        <section class="view" id="assets" hidden>
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> HOLDINGS</div><h1>Assets & savings</h1><p>Your recorded investments and deposit balances.</p></div></div>
+          <div id="asset-cards" class="asset-grid"></div>
+          <article class="panel asset-note"><div class="overline">VALUATION NOTE</div><h2>Recorded assets</h2><div class="asset-total">₹1,83,475</div><p>Includes the BLS quote dated 18 December 2026 and reported FD, RD and bond balances. These amounts may change. This is not net worth or immediately available cash.</p></article>
+        </section>
+        <footer>Ledger <span>·</span> 2027 planning workspace <span>·</span> Figures in INR</footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="assumptions-dialog">
+    <form id="assumptions-form">
+      <div class="dialog-heading"><div><div class="overline">PLAN SETTINGS</div><h2>Edit assumptions</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Close"><span data-icon="close"></span></button></div>
+      <p class="dialog-description">Adjust monthly amounts for this forecast. Payment schedules remain fixed to the dates in your plan.</p>
+      <div id="form-fields" class="form-grid"></div>
+      <div class="dialog-actions"><button type="button" class="button secondary" id="reset-plan">Reset defaults</button><button type="submit" class="button primary">Save assumptions</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
